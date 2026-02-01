@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Academic Profile</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fa-solid fa-graduation-cap"></i> Student Portal</h1>
+            <p>Manage your academic profile</p>
+        </header>
+
+        <!-- Student Form -->
+        <div class="card form-card">
+            <h2>Enter Details</h2>
+            <form id="studentForm">
+                
+                <!-- Name -->
+                <div class="input-group">
+                    <label for="name"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="name" placeholder="Ex: Gauri Sharma" required>
+                </div>
+
+                <!-- Birthdate -->
+                <div class="input-group">
+                    <label for="dob"><i class="fa-solid fa-cake-candles"></i> Birthdate</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <!-- Class Studying -->
+                <div class="input-group">
+                    <label for="classYear"><i class="fa-solid fa-layer-group"></i> Class Studying</label>
+                    <select id="classYear" required>
+                        <option value="" disabled selected>Select Class</option>
+                        <option value="FY">First Year (FY)</option>
+                        <option value="SY">Second Year (SY)</option>
+                        <option value="TY">Third Year (TY)</option>
+                        <option value="Final">Final Year</option>
+                    </select>
+                </div>
+
+                <!-- Course Pursuing -->
+                <div class="input-group">
+                    <label for="course"><i class="fa-solid fa-book-open"></i> Course Pursuing</label>
+                    <select id="course" required>
+                        <option value="" disabled selected>Select Course</option>
+                        <option value="Science">Science</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Management">Management</option>
+                    </select>
+                </div>
+
+                <!-- Residency (Radio) -->
+                <div class="input-group">
+                    <label><i class="fa-solid fa-house-chimney"></i> Residency</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="residency" value="Day Scholar" required>
+                            <span>Day Scholar</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="residency" value="Hostel">
+                            <span>Hostel</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Save Profile <i class="fa-solid fa-check"></i></button>
+            </form>
+        </div>
+
+        <!-- Profile Card (Hidden by default) -->
+        <div id="profileCard" class="card profile-card hidden">
+            <div class="card-header">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h3>Student Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="detail-row">
+                    <strong>Name:</strong> <span id="displayName">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Birthdate:</strong> <span id="displayDob">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Class:</strong> <span id="displayClass">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Course:</strong> <span id="displayCourse">--</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Residency:</strong> <span id="displayResidency">--</span>
+                </div>
+            </div>
+            <button id="editBtn" class="edit-btn">Edit Profile</button>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
